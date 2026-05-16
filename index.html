@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Prime Barbearia — Barbearia de Excelência em Osasco</title>
+  <meta name="description" content="Elite Prime Barbearia — cortes premium, barba artesanal e clube de assinaturas em Osasco. Agende agora pelo WhatsApp.">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NOISE SVG -->
+<svg class="noise" xmlns="http://www.w3.org/2000/svg"><filter id="noiseF"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noiseF)" opacity="0.035"/></svg>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-logo"><a href="#"><img src="logo.png" alt="Elite Prime Barbearia"></a></div>
+  <ul class="navbar-links">
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#clube">Clube</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5511914992797?text=Olá,%20gostaria%20de%20agendar%20um%20horário!" class="navbar-cta" target="_blank">Agendar</a>
+  <button class="navbar-menu-btn" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">Sobre</a>
+  <a href="#services" onclick="closeMobile()">Serviços</a>
+  <a href="#clube" onclick="closeMobile()">Clube</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+  <a href="https://wa.me/5511914992797?text=Olá,%20gostaria%20de%20agendar%20um%20horário!" target="_blank" onclick="closeMobile()">Agendar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-lines"></div>
+  <div id="particles"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">— Barbearia de Excelência —</div>
+    <div class="hero-title-wrapper">
+      <div class="hero-title hero-title-top">Elite Prime</div>
+      <div class="hero-title hero-title-bottom">Elite Prime</div>
+    </div>
+    <img src="logo.png" alt="Elite Prime Barbearia" class="hero-logo" id="heroLogo">
+    <div class="hero-divider"><span></span> ★ ★ ★ <span></span></div>
+    <div class="hero-buttons">
+      <a href="https://wa.me/5511914992797?text=Olá,%20gostaria%20de%20agendar%20um%20horário!" class="btn-primary" target="_blank">Agendar Horário</a>
+      <a href="#services" class="btn-outline">Ver Serviços</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><div class="line"></div><div class="label">SCROLL</div></div>
+</section>
+
+<!-- SOBRE -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <div class="barber-pole left" id="poleLeft"><div class="barber-pole-inner"></div></div>
+        <div class="barber-pole right" id="poleRight"><div class="barber-pole-inner"></div></div>
+        <div class="about-frame-inner">
+          <img src="logo.png" alt="Elite Prime Barbearia">
+        </div>
+        <div class="about-tag">Osasco — SP</div>
+        <div class="about-badge"><span class="star">★</span><span class="badge-label">Elite</span></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="eyebrow reveal">Sobre Nós</div>
+      <h2 class="section-title reveal" data-fill>Um lugar onde <span class="italic-gold">estilo encontra tradição</span></h2>
+      <p class="section-desc reveal reveal-delay-1">Na Elite Prime, cada detalhe importa. Nosso espaço foi criado para oferecer uma experiência premium de barbearia, onde tradição e modernidade se encontram para realçar o melhor de cada cliente.</p>
+      <div class="about-stats reveal reveal-delay-2">
+        <div class="stat-item">
+          <div class="stat-number" data-count="5" data-suffix="+">0</div>
+          <div class="stat-label">Anos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="100" data-suffix="%">0</div>
+          <div class="stat-label">Satisfação</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="22" data-suffix="">0</div>
+          <div class="stat-label">Serviços</div>
+        </div>
+      </div>
+      <a href="#services" class="btn-primary reveal reveal-delay-3">Nossos Serviços</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS DESTAQUE -->
+<section class="section section-mid services-section" id="services">
+  <div class="watermark">SERVIÇOS</div>
+  <div class="services-header">
+    <div>
+      <div class="eyebrow reveal">O que fazemos</div>
+      <h2 class="section-title reveal" data-fill>Serviços em Destaque</h2>
+    </div>
+    <p class="section-desc reveal">Cada serviço é executado com precisão e dedicação, garantindo o resultado que você merece.</p>
+  </div>
+  <div class="services-grid">
+    <div class="card-wrapper reveal">
+      <svg class="card-border" viewBox="0 0 300 180" preserveAspectRatio="none"><rect x="1" y="1" width="298" height="178" fill="none" stroke="#C8913A" stroke-width="1" stroke-dasharray="960" stroke-dashoffset="960" class="border-path"/></svg>
+      <div class="service-card"><div class="service-name">Corte</div><div class="service-price">R$ 45</div><div class="service-desc-text">Corte personalizado com acabamento impecável</div></div>
+    </div>
+    <div class="card-wrapper reveal reveal-delay-1">
+      <svg class="card-border" viewBox="0 0 300 180" preserveAspectRatio="none"><rect x="1" y="1" width="298" height="178" fill="none" stroke="#C8913A" stroke-width="1" stroke-dasharray="960" stroke-dashoffset="960" class="border-path"/></svg>
+      <div class="service-card"><div class="service-name">Barba</div><div class="service-price">R$ 40</div><div class="service-desc-text">Barba modelada com navalha e toalha quente</div></div>
+    </div>
+    <div class="card-wrapper reveal reveal-delay-2">
+      <svg class="card-border" viewBox="0 0 300 180" preserveAspectRatio="none"><rect x="1" y="1" width="298" height="178" fill="none" stroke="#C8913A" stroke-width="1" stroke-dasharray="960" stroke-dashoffset="960" class="border-path"/></svg>
+      <div class="service-card"><div class="service-name">Corte + Barba</div><div class="service-price">a partir de R$ 85</div><div class="service-desc-text">O combo completo para o visual perfeito</div></div>
+    </div>
+    <div class="card-wrapper reveal reveal-delay-1">
+      <svg class="card-border" viewBox="0 0 300 180" preserveAspectRatio="none"><rect x="1" y="1" width="298" height="178" fill="none" stroke="#C8913A" stroke-width="1" stroke-dasharray="960" stroke-dashoffset="960" class="border-path"/></svg>
+      <div class="service-card"><div class="service-name">Hidratação</div><div class="service-price">a partir de R$ 20</div><div class="service-desc-text">Tratamento profundo para cabelo ou barba</div></div>
+    </div>
+    <div class="card-wrapper reveal reveal-delay-2">
+      <svg class="card-border" viewBox="0 0 300 180" preserveAspectRatio="none"><rect x="1" y="1" width="298" height="178" fill="none" stroke="#C8913A" stroke-width="1" stroke-dasharray="960" stroke-dashoffset="960" class="border-path"/></svg>
+      <div class="service-card"><div class="service-name">Limpeza de Pele</div><div class="service-price">R$ 20</div><div class="service-desc-text">Máscara Black para limpeza profunda</div></div>
+    </div>
+    <div class="card-wrapper reveal reveal-delay-3">
+      <svg class="card-border" viewBox="0 0 300 180" preserveAspectRatio="none"><rect x="1" y="1" width="298" height="178" fill="none" stroke="#C8913A" stroke-width="1" stroke-dasharray="960" stroke-dashoffset="960" class="border-path"/></svg>
+      <div class="service-card"><div class="service-name">Acabamento</div><div class="service-price">a partir de R$ 15</div><div class="service-desc-text">Finalização precisa nos detalhes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TABELA COMPLETA -->
+<section class="section tabela-section" id="tabela">
+  <div class="eyebrow reveal" style="justify-content:center;">Tabela Completa</div>
+  <h2 class="section-title reveal" data-fill style="text-align:center;">Nossos Serviços &amp; Valores</h2>
+  <img src="tabela-servicos.png" alt="Tabela completa de serviços e valores" class="reveal reveal-delay-1">
+</section>
+
+<!-- CLUBE ELITE PRIME -->
+<section class="section section-mid" id="clube">
+  <div class="clube-grid">
+    <div class="clube-text">
+      <div class="eyebrow reveal">Barbearia por Assinatura</div>
+      <h2 class="section-title reveal" data-fill>Clube Elite Prime</h2>
+      <p class="section-desc reveal reveal-delay-1">Seja membro do nosso clube exclusivo e tenha acesso a serviços ilimitados com valores especiais. Escolha entre os planos Prime e Elite e aproveite o melhor da barbearia com comodidade.</p>
+      <div class="clube-highlight reveal reveal-delay-2">
+        <span class="highlight-icon">🏷️</span>
+        <span class="highlight-text">10% de Desconto em Produtos</span>
+      </div>
+      <a href="https://wa.me/5511914992797?text=Olá,%20quero%20saber%20mais%20sobre%20o%20Clube%20Elite%20Prime!" class="btn-primary reveal reveal-delay-3" target="_blank">Quero Ser Membro</a>
+    </div>
+    <div class="clube-visual reveal reveal-delay-2">
+      <img src="clube-elite-prime.png" alt="Clube Elite Prime - Planos e Valores" class="clube-img">
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section section-mid" id="contato">
+  <div class="contato-grid">
+    <div>
+      <div class="eyebrow reveal">Contato</div>
+      <h2 class="section-title reveal" data-fill>Onde Nos Encontrar</h2>
+      <div class="contact-cards">
+        <div class="contact-card reveal reveal-delay-1">
+          <span class="icon">📍</span>
+          <div><div class="card-label">Endereço</div><div class="card-value">Pça. Prof. Anésio Cabral 255, Rochdale, Osasco — SP</div></div>
+        </div>
+        <div class="contact-card reveal reveal-delay-2">
+          <span class="icon">📱</span>
+          <div><div class="card-label">WhatsApp</div><div class="card-value"><a href="https://wa.me/5511914992797" target="_blank">(11) 91499-2797</a></div></div>
+        </div>
+        <div class="contact-card reveal reveal-delay-3">
+          <span class="icon">📞</span>
+          <div><div class="card-label">Telefone</div><div class="card-value">(11) 4565-7480</div></div>
+        </div>
+        <div class="contact-card reveal reveal-delay-4">
+          <span class="icon">📸</span>
+          <div><div class="card-label">Instagram</div><div class="card-value"><a href="https://instagram.com/barbeariaeliteprime" target="_blank">@barbeariaeliteprime</a></div></div>
+        </div>
+      </div>
+      <table class="horarios-table reveal">
+        <thead><tr><th>Dia</th><th>Horário</th></tr></thead>
+        <tbody>
+          <tr><td>Segunda a Sexta</td><td>09h às 20h</td></tr>
+          <tr><td>Sábado</td><td>08h30 às 17h</td></tr>
+          <tr><td>Domingo</td><td class="fechado">Fechado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="agendamento-box reveal reveal-delay-2">
+      <h3>Agende seu Horário Agora</h3>
+      <p class="section-desc" style="text-align:center;margin:0 auto;">Escolha o melhor canal para entrar em contato e garantir seu horário.</p>
+      <a href="https://wa.me/5511914992797?text=Olá,%20gostaria%20de%20agendar%20um%20horário!" class="btn-whatsapp" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.704-1.347A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.16 0-4.16-.68-5.803-1.836l-.245-.167-3.387.97.832-3.2-.19-.272A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://instagram.com/barbeariaeliteprime" class="btn-instagram" target="_blank">📸 Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">
+    <img src="logo.png" alt="Elite Prime">
+    <span class="footer-name">Elite Prime Barbearia</span>
+  </div>
+  <div class="footer-center">© 2025 Elite Prime Barbearia. Todos os direitos reservados.</div>
+  <div class="footer-links">
+    <a href="https://wa.me/5511914992797" target="_blank">WhatsApp</a>
+    <a href="https://instagram.com/barbeariaeliteprime" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+// === MOBILE MENU ===
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+// === NAVBAR SCROLL ===
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// === CUSTOM CURSOR ===
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx+'px'; cursor.style.top = my+'px';
+});
+(function loop(){
+  rx += (mx-rx)*0.35; ry += (my-ry)*0.35;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a, button, .service-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width='20px'; cursor.style.height='20px';
+    ring.style.width='60px'; ring.style.height='60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width='12px'; cursor.style.height='12px';
+    ring.style.width='36px'; ring.style.height='36px';
+  });
+});
+
+// === PARTICLES (Hero) ===
+const particlesContainer = document.getElementById('particles');
+for(let i=0; i<18; i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random()*100+'%';
+  p.style.top = (50+Math.random()*40)+'%';
+  p.style.setProperty('--dur', (5+Math.random()*8)+'s');
+  p.style.setProperty('--delay', (Math.random()*8)+'s');
+  p.style.setProperty('--drift', (Math.random()*40-20)+'px');
+  particlesContainer.appendChild(p);
+}
+
+// === PARTICLE BURST (Canvas) ===
+function burst(canvas, cx, cy, count=60){
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  for(let i=0; i<count; i++){
+    const angle = Math.random()*Math.PI*2;
+    const speed = 2+Math.random()*4;
+    particles.push({
+      x:cx, y:cy,
+      vx: Math.cos(angle)*speed,
+      vy: Math.sin(angle)*speed - 2,
+      r: 1.5+Math.random()*3,
+      alpha: 1,
+      decay: 0.015+Math.random()*0.01,
+      color: Math.random()>0.5 ? '#C8913A' : '#E5B96A'
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles = particles.filter(p => p.alpha > 0.01);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.08;
+      p.alpha -= p.decay;
+    });
+    if(particles.length > 0) requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// Setup hero canvas and trigger burst
+const heroCanvas = document.getElementById('hero-canvas');
+function resizeCanvas(){
+  heroCanvas.width = heroCanvas.offsetWidth;
+  heroCanvas.height = heroCanvas.offsetHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+setTimeout(() => {
+  const logo = document.getElementById('heroLogo');
+  const rect = logo.getBoundingClientRect();
+  const canvasRect = heroCanvas.getBoundingClientRect();
+  burst(heroCanvas, rect.left - canvasRect.left + rect.width/2, rect.top - canvasRect.top + rect.height/2);
+}, 1200);
+
+// === SCROLL REVEAL ===
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// === SECTION TITLE FILL ===
+const fillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('filled');
+      fillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('[data-fill]').forEach(el => fillObserver.observe(el));
+
+// === BARBER POLES ===
+const poleObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      document.getElementById('poleLeft').classList.add('visible');
+      document.getElementById('poleRight').classList.add('visible');
+      poleObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+poleObserver.observe(document.querySelector('.about-frame'));
+
+// === COUNT UP ===
+function countUp(element, target, suffix='', duration=1400){
+  let startTime = null;
+  const easeOut = t => 1 - Math.pow(1-t, 3);
+  function step(timestamp){
+    if(!startTime) startTime = timestamp;
+    const elapsed = timestamp - startTime;
+    const progress = Math.min(elapsed/duration, 1);
+    const value = Math.round(easeOut(progress)*target);
+    element.textContent = value + suffix;
+    if(progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        countUp(el, target, suffix, 1400);
+      });
+      countObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+countObserver.observe(document.querySelector('.about-stats'));
+
+// === CARD BORDER DRAW ===
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.card-wrapper').forEach(el => cardObserver.observe(el));
+</script>
+</body>
+</html>
